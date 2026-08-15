@@ -17,10 +17,38 @@ const karla = Karla({
   display: "swap",
 });
 
+const siteUrl = "https://sibely-salla.vercel.app";
+const title = "Sibéllÿ Sãlla — Espaço Terapêutico";
+const description =
+  "Terapia integrativa e sistêmica 100% on-line com Sibéllÿ Sãlla. Constelação familiar, Mesa Quântica, IRT e Reiki para identificar a origem dos padrões que bloqueiam a sua vida.";
+const ogDescription = "Terapia integrativa e sistêmica 100% on-line";
+
 export const metadata: Metadata = {
-  title: "Sibéllÿ Sãlla — Espaço Terapêutico",
-  description:
-    "Terapia integrativa e sistêmica 100% on-line com Sibéllÿ Sãlla. Constelação familiar, Mesa Quântica, IRT e Reiki para identificar a origem dos padrões que bloqueiam a sua vida.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    title,
+    description: ogDescription,
+    url: siteUrl,
+    siteName: "Sibéllÿ Sãlla",
+    locale: "pt_BR",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sibéllÿ Sãlla — Terapeuta Integrativa e Sistêmica",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: ogDescription,
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
