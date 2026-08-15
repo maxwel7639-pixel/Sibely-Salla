@@ -31,11 +31,11 @@ export default function Nav() {
           : "18px clamp(20px,5vw,64px)",
       }}
     >
-      <a href="#top" className="flex flex-col gap-1 leading-none">
-        <span className="font-serif text-[22px] tracking-[0.06em] text-cream">
+      <a href="#top" className="flex flex-none flex-col gap-1 leading-none">
+        <span className="font-serif text-[18px] tracking-[0.06em] text-cream sm:text-[22px]">
           Sibéllÿ Sãlla
         </span>
-        <span className="text-[9px] tracking-[0.34em] uppercase text-gold">
+        <span className="text-[8px] tracking-[0.28em] uppercase text-gold sm:text-[9px] sm:tracking-[0.34em]">
           Espaço Terapêutico
         </span>
       </a>
@@ -69,9 +69,10 @@ export default function Nav() {
         )}`}
         target="_blank"
         rel="noopener"
-        className="flex-none whitespace-nowrap rounded-full border border-gold/50 bg-gold/[.07] px-[22px] py-3 text-xs tracking-[0.14em] uppercase text-cream transition-all duration-300 hover:bg-gold hover:text-ink hover:border-gold hover:shadow-[0_12px_40px_rgba(201,162,75,0.28)]"
+        className="inline-flex flex-none items-center justify-center whitespace-nowrap rounded-full border border-gold/50 bg-gold/[.07] px-3 py-2 text-[10px] leading-none tracking-[0.08em] uppercase text-cream transition-all duration-300 hover:bg-gold hover:text-ink hover:border-gold hover:shadow-[0_12px_40px_rgba(201,162,75,0.28)] sm:px-[22px] sm:py-3 sm:text-xs sm:tracking-[0.14em]"
       >
-        Agendar no WhatsApp
+        <span className="sm:hidden">Agendar</span>
+        <span className="hidden sm:inline">Agendar no WhatsApp</span>
       </a>
     </nav>
   );

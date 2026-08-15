@@ -2,6 +2,7 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
+import StickyStack from "@/components/StickyStack";
 import FaqAccordion from "@/components/FaqAccordion";
 import FixedGlow from "@/components/FixedGlow";
 import { servicos, passos, depoimentos, waLink } from "@/lib/content";
@@ -60,7 +61,7 @@ export default function Home() {
                 href={waLink("Olá, Sibéllÿ! Quero agendar minha sessão.")}
                 target="_blank"
                 rel="noopener"
-                className="whitespace-nowrap rounded-full px-[34px] py-[17px] text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#120E06] shadow-[0_18px_44px_rgba(201,162,75,0.24)] transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_26px_60px_rgba(201,162,75,0.36)]"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full px-[34px] py-[17px] text-[12.5px] leading-none font-semibold tracking-[0.14em] uppercase text-[#120E06] shadow-[0_18px_44px_rgba(201,162,75,0.24)] transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_26px_60px_rgba(201,162,75,0.36)]"
                 style={{
                   background: "linear-gradient(140deg,#D8B460,#B98F3C)",
                 }}
@@ -69,7 +70,7 @@ export default function Home() {
               </a>
               <a
                 href="#atendimentos"
-                className="whitespace-nowrap rounded-full border border-cream/20 px-[34px] py-[17px] text-[12.5px] tracking-[0.14em] uppercase text-cream transition-all duration-300 hover:-translate-y-[3px] hover:border-gold hover:text-gold"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-cream/20 px-[34px] py-[17px] text-[12.5px] leading-none tracking-[0.14em] uppercase text-cream transition-all duration-300 hover:-translate-y-[3px] hover:border-gold hover:text-gold"
               >
                 Conhecer o atendimento
               </a>
@@ -198,44 +199,43 @@ export default function Home() {
             </p>
           </Reveal>
 
-          <div className="grid gap-[26px] [grid-template-columns:repeat(auto-fit,minmax(270px,1fr))]">
+          <StickyStack>
             {servicos.map((s) => (
-              <Reveal key={s.nome}>
-                <TiltCard max={12} className="h-full">
-                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#181411]/85 transition-[border-color,box-shadow] duration-300 hover:border-gold/40 hover:shadow-[0_34px_70px_rgba(0,0,0,0.55)]">
-                    <div className="relative h-[210px]">
-                      <Image
-                        src={s.image}
-                        alt={s.nome}
-                        fill
-                        sizes="(max-width: 640px) 90vw, 320px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col gap-[14px] px-6 pb-7 pt-[26px] [transform:translateZ(30px)]">
-                      <h3 className="m-0 font-serif text-[26px] leading-[1.2] font-normal text-cream-bright">
-                        {s.nome}
-                      </h3>
-                      <p className="m-0 flex-1 text-[15px] leading-[1.65] text-body-dim">
-                        {s.desc}
-                      </p>
-                      <a
-                        href={s.wa}
-                        target="_blank"
-                        rel="noopener"
-                        className="group inline-flex items-center gap-[9px] text-[11.5px] tracking-[0.18em] uppercase text-gold hover:text-gold-bright"
-                      >
-                        Agendar no WhatsApp{" "}
-                        <span className="text-sm transition-transform duration-300 group-hover:translate-x-[6px]">
-                          →
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
+              <div
+                key={s.nome}
+                className="mx-auto flex max-w-xl flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#181411] shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
+              >
+                <div className="relative h-[240px]">
+                  <Image
+                    src={s.image}
+                    alt={s.nome}
+                    fill
+                    sizes="(max-width: 640px) 90vw, 576px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col gap-[14px] px-8 pb-9 pt-7">
+                  <h3 className="m-0 font-serif text-[26px] leading-[1.2] font-normal text-cream-bright">
+                    {s.nome}
+                  </h3>
+                  <p className="m-0 text-[15px] leading-[1.65] text-body-dim">
+                    {s.desc}
+                  </p>
+                  <a
+                    href={s.wa}
+                    target="_blank"
+                    rel="noopener"
+                    className="group inline-flex items-center gap-[9px] text-[11.5px] tracking-[0.18em] uppercase text-gold hover:text-gold-bright"
+                  >
+                    Agendar no WhatsApp{" "}
+                    <span className="text-sm transition-transform duration-300 group-hover:translate-x-[6px]">
+                      →
+                    </span>
+                  </a>
+                </div>
+              </div>
             ))}
-          </div>
+          </StickyStack>
         </div>
       </section>
 
@@ -252,25 +252,24 @@ export default function Home() {
             igual, esteja você em Passo Fundo ou do outro lado do país.
           </p>
         </Reveal>
-        <div className="grid gap-[28px] [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
+        <StickyStack>
           {passos.map((p) => (
-            <Reveal key={p.n}>
-              <TiltCard max={9} className="h-full">
-                <div className="h-full rounded-2xl border border-gold/15 bg-[#14110F]/70 px-7 pb-8 pt-[34px] transition-colors duration-300 hover:border-gold/35">
-                  <div className="mb-[18px] font-serif text-[56px] leading-none text-gold/35 [transform:translateZ(40px)]">
-                    {p.n}
-                  </div>
-                  <h3 className="m-0 mb-3 font-serif text-2xl leading-[1.25] font-normal text-cream-bright [transform:translateZ(24px)]">
-                    {p.titulo}
-                  </h3>
-                  <p className="m-0 text-[15px] leading-[1.7] text-body-dim">
-                    {p.desc}
-                  </p>
-                </div>
-              </TiltCard>
-            </Reveal>
+            <div
+              key={p.n}
+              className="mx-auto max-w-lg rounded-2xl border border-gold/15 bg-[#14110F] px-8 pb-9 pt-[38px] shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
+            >
+              <div className="mb-[18px] font-serif text-[56px] leading-none text-gold/35">
+                {p.n}
+              </div>
+              <h3 className="m-0 mb-3 font-serif text-2xl leading-[1.25] font-normal text-cream-bright">
+                {p.titulo}
+              </h3>
+              <p className="m-0 text-[15px] leading-[1.7] text-body-dim">
+                {p.desc}
+              </p>
+            </div>
           ))}
-        </div>
+        </StickyStack>
       </section>
 
       {/* Depoimentos */}
@@ -300,28 +299,27 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-          <div className="grid gap-[26px] [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
+          <StickyStack>
             {depoimentos.map((d) => (
-              <Reveal key={d.texto}>
-                <TiltCard max={10} className="h-full">
-                  <div className="h-full rounded-2xl border border-gold/15 bg-[#181411]/80 px-7 py-8 transition-colors duration-300 hover:border-gold/35">
-                    <div className="mb-[14px] font-serif text-[52px] leading-[0.6] text-gold/40 [transform:translateZ(36px)]">
-                      &ldquo;
-                    </div>
-                    <p className="m-0 mb-[22px] font-serif text-xl leading-[1.45] text-cream-italic italic">
-                      {d.texto}
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="h-px w-[34px] bg-gold/50" />
-                      <span className="text-[11.5px] tracking-[0.16em] uppercase text-taupe">
-                        {d.autor}
-                      </span>
-                    </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
+              <div
+                key={d.texto}
+                className="mx-auto max-w-xl rounded-2xl border border-gold/15 bg-[#181411] px-8 py-9 shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
+              >
+                <div className="mb-[14px] font-serif text-[52px] leading-[0.6] text-gold/40">
+                  &ldquo;
+                </div>
+                <p className="m-0 mb-[22px] font-serif text-xl leading-[1.45] text-cream-italic italic">
+                  {d.texto}
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="h-px w-[34px] bg-gold/50" />
+                  <span className="text-[11.5px] tracking-[0.16em] uppercase text-taupe">
+                    {d.autor}
+                  </span>
+                </div>
+              </div>
             ))}
-          </div>
+          </StickyStack>
         </div>
       </section>
 
@@ -362,7 +360,7 @@ export default function Home() {
                 href="https://www.google.com/maps/place/Sib%C3%A9ll%C3%BF+S%C3%A3lla+Espa%C3%A7o+Terapeutico"
                 target="_blank"
                 rel="noopener"
-                className="whitespace-nowrap rounded-full border border-gold/50 px-[34px] py-[17px] text-[12.5px] tracking-[0.14em] uppercase text-gold transition-all duration-300 hover:-translate-y-[3px] hover:bg-gold/10 hover:text-gold-bright"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-gold/50 px-[34px] py-[17px] text-[12.5px] leading-none tracking-[0.14em] uppercase text-gold transition-all duration-300 hover:-translate-y-[3px] hover:bg-gold/10 hover:text-gold-bright"
               >
                 Traçar rota
               </a>
@@ -422,7 +420,7 @@ export default function Home() {
                 )}
                 target="_blank"
                 rel="noopener"
-                className="whitespace-nowrap rounded-full px-[34px] py-[17px] text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#120E06] transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_22px_50px_rgba(201,162,75,0.3)]"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full px-[34px] py-[17px] text-[12.5px] leading-none font-semibold tracking-[0.14em] uppercase text-[#120E06] transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[0_22px_50px_rgba(201,162,75,0.3)]"
                 style={{
                   background: "linear-gradient(140deg,#D8B460,#B98F3C)",
                 }}
