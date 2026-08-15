@@ -2,6 +2,8 @@
 
 import { Children, useEffect, useRef } from "react";
 
+const DESKTOP_QUERY = "(min-width: 768px)";
+
 export default function StickyStack({
   children,
   topOffset = 104,
@@ -19,8 +21,17 @@ export default function StickyStack({
     const cards = cardRefs.current.filter((c): c is HTMLDivElement => !!c);
     if (cards.length < 2) return;
 
+    const mq = window.matchMedia(DESKTOP_QUERY);
+
     let raf = 0;
-    let active = false;
+    let inView = false;
+
+    const resetCards = () => {
+      cards.forEach((c) => {
+        c.style.transform = "";
+        c.style.opacity = "";
+      });
+    };
 
     const tick = () => {
       for (let i = 0; i < cards.length - 1; i++) {
@@ -36,23 +47,36 @@ export default function StickyStack({
         current.style.transform = `scale(${(1 - progress * 0.05).toFixed(4)})`;
         current.style.opacity = (1 - progress * 0.35).toFixed(3);
       }
-      if (active) raf = requestAnimationFrame(tick);
+      if (inView && !mq.matches) raf = requestAnimationFrame(tick);
     };
 
     const container = containerRef.current;
     const io = new IntersectionObserver(
       ([entry]) => {
-        active = entry.isIntersecting;
-        if (active) raf = requestAnimationFrame(tick);
+        inView = entry.isIntersecting;
+        if (inView && !mq.matches) raf = requestAnimationFrame(tick);
         else cancelAnimationFrame(raf);
       },
       { rootMargin: "200px 0px 200px 0px" }
     );
     if (container) io.observe(container);
 
+    // The stack effect is mobile-only: bail out (and clear any inline
+    // styles left over) once the viewport crosses into desktop.
+    const onMqChange = () => {
+      cancelAnimationFrame(raf);
+      if (mq.matches) {
+        resetCards();
+      } else if (inView) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    mq.addEventListener("change", onMqChange);
+
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
+      mq.removeEventListener("change", onMqChange);
     };
   }, [topOffset, peek]);
 
@@ -63,7 +87,7 @@ export default function StickyStack({
       {items.map((child, i) => (
         <div
           key={i}
-          className="pb-[16vh] last:pb-0 sm:pb-[28vh] lg:pb-[40vh]"
+          className="pb-[16vh] last:pb-0 sm:pb-[24vh]"
           style={{ position: "relative", zIndex: i + 1 }}
         >
           <div className="sticky" style={{ top: topOffset + i * peek }}>

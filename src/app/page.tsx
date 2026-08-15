@@ -199,43 +199,86 @@ export default function Home() {
             </p>
           </Reveal>
 
-          <StickyStack>
+          {/* Mobile: sticky-stacking cards */}
+          <div className="md:hidden">
+            <StickyStack>
+              {servicos.map((s) => (
+                <div
+                  key={s.nome}
+                  className="mx-auto flex max-w-xl flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#181411] shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
+                >
+                  <div className="relative h-[240px]">
+                    <Image
+                      src={s.image}
+                      alt={s.nome}
+                      fill
+                      sizes="90vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-[14px] px-8 pb-9 pt-7">
+                    <h3 className="m-0 font-serif text-[26px] leading-[1.2] font-normal text-cream-bright">
+                      {s.nome}
+                    </h3>
+                    <p className="m-0 text-[15px] leading-[1.65] text-body-dim">
+                      {s.desc}
+                    </p>
+                    <a
+                      href={s.wa}
+                      target="_blank"
+                      rel="noopener"
+                      className="group inline-flex items-center gap-[9px] text-[11.5px] tracking-[0.18em] uppercase text-gold hover:text-gold-bright"
+                    >
+                      Agendar no WhatsApp{" "}
+                      <span className="text-sm transition-transform duration-300 group-hover:translate-x-[6px]">
+                        →
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </StickyStack>
+          </div>
+
+          {/* Desktop: side-by-side grid */}
+          <div className="hidden gap-[26px] md:grid md:[grid-template-columns:repeat(auto-fit,minmax(270px,1fr))]">
             {servicos.map((s) => (
-              <div
-                key={s.nome}
-                className="mx-auto flex max-w-xl flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#181411] shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
-              >
-                <div className="relative h-[240px]">
-                  <Image
-                    src={s.image}
-                    alt={s.nome}
-                    fill
-                    sizes="(max-width: 640px) 90vw, 576px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-col gap-[14px] px-8 pb-9 pt-7">
-                  <h3 className="m-0 font-serif text-[26px] leading-[1.2] font-normal text-cream-bright">
-                    {s.nome}
-                  </h3>
-                  <p className="m-0 text-[15px] leading-[1.65] text-body-dim">
-                    {s.desc}
-                  </p>
-                  <a
-                    href={s.wa}
-                    target="_blank"
-                    rel="noopener"
-                    className="group inline-flex items-center gap-[9px] text-[11.5px] tracking-[0.18em] uppercase text-gold hover:text-gold-bright"
-                  >
-                    Agendar no WhatsApp{" "}
-                    <span className="text-sm transition-transform duration-300 group-hover:translate-x-[6px]">
-                      →
-                    </span>
-                  </a>
-                </div>
-              </div>
+              <Reveal key={s.nome}>
+                <TiltCard max={12} className="h-full">
+                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#181411]/85 transition-[border-color,box-shadow] duration-300 hover:border-gold/40 hover:shadow-[0_34px_70px_rgba(0,0,0,0.55)]">
+                    <div className="relative h-[210px]">
+                      <Image
+                        src={s.image}
+                        alt={s.nome}
+                        fill
+                        sizes="320px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col gap-[14px] px-6 pb-7 pt-[26px] [transform:translateZ(30px)]">
+                      <h3 className="m-0 font-serif text-[26px] leading-[1.2] font-normal text-cream-bright">
+                        {s.nome}
+                      </h3>
+                      <p className="m-0 flex-1 text-[15px] leading-[1.65] text-body-dim">
+                        {s.desc}
+                      </p>
+                      <a
+                        href={s.wa}
+                        target="_blank"
+                        rel="noopener"
+                        className="group inline-flex items-center gap-[9px] text-[11.5px] tracking-[0.18em] uppercase text-gold hover:text-gold-bright"
+                      >
+                        Agendar no WhatsApp{" "}
+                        <span className="text-sm transition-transform duration-300 group-hover:translate-x-[6px]">
+                          →
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </TiltCard>
+              </Reveal>
             ))}
-          </StickyStack>
+          </div>
         </div>
       </section>
 
@@ -252,24 +295,48 @@ export default function Home() {
             igual, esteja você em Passo Fundo ou do outro lado do país.
           </p>
         </Reveal>
-        <StickyStack>
-          {passos.map((p) => (
-            <div
-              key={p.n}
-              className="mx-auto max-w-lg rounded-2xl border border-gold/15 bg-[#14110F] px-8 pb-9 pt-[38px] shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
-            >
-              <div className="mb-[18px] font-serif text-[56px] leading-none text-gold/35">
-                {p.n}
+        {/* Mobile: sticky-stacking cards */}
+        <div className="md:hidden">
+          <StickyStack>
+            {passos.map((p) => (
+              <div
+                key={p.n}
+                className="mx-auto max-w-lg rounded-2xl border border-gold/15 bg-[#14110F] px-8 pb-9 pt-[38px] shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
+              >
+                <div className="mb-[18px] font-serif text-[56px] leading-none text-gold/35">
+                  {p.n}
+                </div>
+                <h3 className="m-0 mb-3 font-serif text-2xl leading-[1.25] font-normal text-cream-bright">
+                  {p.titulo}
+                </h3>
+                <p className="m-0 text-[15px] leading-[1.7] text-body-dim">
+                  {p.desc}
+                </p>
               </div>
-              <h3 className="m-0 mb-3 font-serif text-2xl leading-[1.25] font-normal text-cream-bright">
-                {p.titulo}
-              </h3>
-              <p className="m-0 text-[15px] leading-[1.7] text-body-dim">
-                {p.desc}
-              </p>
-            </div>
+            ))}
+          </StickyStack>
+        </div>
+
+        {/* Desktop: side-by-side grid */}
+        <div className="hidden gap-[28px] md:grid md:[grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
+          {passos.map((p) => (
+            <Reveal key={p.n}>
+              <TiltCard max={9} className="h-full">
+                <div className="h-full rounded-2xl border border-gold/15 bg-[#14110F]/70 px-7 pb-8 pt-[34px] transition-colors duration-300 hover:border-gold/35">
+                  <div className="mb-[18px] font-serif text-[56px] leading-none text-gold/35 [transform:translateZ(40px)]">
+                    {p.n}
+                  </div>
+                  <h3 className="m-0 mb-3 font-serif text-2xl leading-[1.25] font-normal text-cream-bright [transform:translateZ(24px)]">
+                    {p.titulo}
+                  </h3>
+                  <p className="m-0 text-[15px] leading-[1.7] text-body-dim">
+                    {p.desc}
+                  </p>
+                </div>
+              </TiltCard>
+            </Reveal>
           ))}
-        </StickyStack>
+        </div>
       </section>
 
       {/* Depoimentos */}
@@ -299,27 +366,54 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-          <StickyStack>
+          {/* Mobile: sticky-stacking cards */}
+          <div className="md:hidden">
+            <StickyStack>
+              {depoimentos.map((d) => (
+                <div
+                  key={d.texto}
+                  className="mx-auto max-w-xl rounded-2xl border border-gold/15 bg-[#181411] px-8 py-9 shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
+                >
+                  <div className="mb-[14px] font-serif text-[52px] leading-[0.6] text-gold/40">
+                    &ldquo;
+                  </div>
+                  <p className="m-0 mb-[22px] font-serif text-xl leading-[1.45] text-cream-italic italic">
+                    {d.texto}
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="h-px w-[34px] bg-gold/50" />
+                    <span className="text-[11.5px] tracking-[0.16em] uppercase text-taupe">
+                      {d.autor}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </StickyStack>
+          </div>
+
+          {/* Desktop: side-by-side grid */}
+          <div className="hidden gap-[26px] md:grid md:[grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
             {depoimentos.map((d) => (
-              <div
-                key={d.texto}
-                className="mx-auto max-w-xl rounded-2xl border border-gold/15 bg-[#181411] px-8 py-9 shadow-[0_34px_70px_rgba(0,0,0,0.5)]"
-              >
-                <div className="mb-[14px] font-serif text-[52px] leading-[0.6] text-gold/40">
-                  &ldquo;
-                </div>
-                <p className="m-0 mb-[22px] font-serif text-xl leading-[1.45] text-cream-italic italic">
-                  {d.texto}
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="h-px w-[34px] bg-gold/50" />
-                  <span className="text-[11.5px] tracking-[0.16em] uppercase text-taupe">
-                    {d.autor}
-                  </span>
-                </div>
-              </div>
+              <Reveal key={d.texto}>
+                <TiltCard max={10} className="h-full">
+                  <div className="h-full rounded-2xl border border-gold/15 bg-[#181411]/80 px-7 py-8 transition-colors duration-300 hover:border-gold/35">
+                    <div className="mb-[14px] font-serif text-[52px] leading-[0.6] text-gold/40 [transform:translateZ(36px)]">
+                      &ldquo;
+                    </div>
+                    <p className="m-0 mb-[22px] font-serif text-xl leading-[1.45] text-cream-italic italic">
+                      {d.texto}
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <div className="h-px w-[34px] bg-gold/50" />
+                      <span className="text-[11.5px] tracking-[0.16em] uppercase text-taupe">
+                        {d.autor}
+                      </span>
+                    </div>
+                  </div>
+                </TiltCard>
+              </Reveal>
             ))}
-          </StickyStack>
+          </div>
         </div>
       </section>
 
