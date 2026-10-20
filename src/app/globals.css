@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-karla);
+  --color-ink: #0c0c0c;
+  --color-ink-soft: #14110f;
+  --color-ink-deep: #0a0908;
+  --color-cream: #f2ebe0;
+  --color-cream-bright: #f6f1e8;
+  --color-cream-dim: #cfc5b6;
+  --color-cream-italic: #e6dccb;
+  --color-gold: #c9a24b;
+  --color-gold-bright: #e3c078;
+  --color-gold-deep: #b98f3c;
+  --color-taupe: #9c917f;
+  --color-taupe-dim: #8e8474;
+  --color-body: #bdb3a3;
+  --color-body-dim: #b2a897;
+  --color-footer-line: #6f675b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: var(--color-gold);
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-glow {
+  animation: glow 9s ease-in-out infinite;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(38px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(38px);
+  filter: blur(6px);
+}
+
+[data-reveal].is-visible {
+  animation: reveal-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
